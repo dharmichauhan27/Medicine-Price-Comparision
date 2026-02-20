@@ -1,5 +1,10 @@
 import streamlit as st
-from seleniumbase import Driver
+try:
+    from seleniumbase import Driver
+    BROWSER_AVAILABLE = True
+except Exception:
+    Driver = None
+    BROWSER_AVAILABLE = False
 import pandas as pd
 import time
 import re
@@ -15,6 +20,16 @@ st.title("💊 Medicine Price Comparison")
 medicine = st.text_input("Enter medicine name")
 
 if st.button("Compare Prices") and medicine:
+
+    if not BROWSER_AVAILABLE:
+        st.error(
+            "Browser automation is not available in this deployment.\n"
+            "To enable browser scraping, ensure `seleniumbase` and a compatible "
+            "Chromium/Chrome driver are installed in the runtime (add them to "
+            "`requirements.txt` and provide a headless browser)."
+        )
+        st.info("Alternatively, run this app locally where a browser driver is available.")
+        return
 
     driver = Driver(uc=True)
 
