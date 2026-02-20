@@ -29,7 +29,7 @@ if st.button("Compare Prices") and medicine:
             "`requirements.txt` and provide a headless browser)."
         )
         st.info("Alternatively, run this app locally where a browser driver is available.")
-        return
+        st.stop()
 
     driver = Driver(uc=True)
 
